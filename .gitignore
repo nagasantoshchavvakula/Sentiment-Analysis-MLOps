@@ -4,8 +4,9 @@ venv/
 # Environment variable 
 .env
 
-# MLflow runs
+# MLflow 
 mlruns/
+mlflow.db
 
 # Raw data files
 data/raw/*.csv
