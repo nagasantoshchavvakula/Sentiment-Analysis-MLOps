@@ -13,6 +13,7 @@ data/raw/*.csv
 
 # Trained models
 models/trained/
+models/*.pkl
 
 # Python bytecode
 __pycache__/
@@ -27,4 +28,7 @@ __pycache__/
 
 # macOS files
 .DS_Store
+
+# DVC cache
+.dvc/cache/
 
