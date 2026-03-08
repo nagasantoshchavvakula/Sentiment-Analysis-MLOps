@@ -1,0 +1,27 @@
+stages:
+
+  prepare:
+    cmd: python -m src.data_loader
+    deps:
+      - data/raw/IMDB_Dataset.csv
+      - src/data_loader.py
+      - src/utils.py
+    outs:
+      - data/processed/train.pkl
+      - data/processed/test.pkl
+
+  train:
+    cmd: python -m src.model
+    deps:
+      - data/processed/train.pkl
+      - src/model.py
+    outs:
+      - models/trained/model
+
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+      - models/trained/model.pkl
+      - src/evaluate.py
+    metrics:
+      - eval_metrics.json

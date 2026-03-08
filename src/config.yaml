@@ -1,0 +1,32 @@
+project:
+  name: "Sentiment Analysis ML Lifecycle"
+  version: "1.0.0"
+  random_seed: 42
+
+data:
+  raw_data_path: "data/raw/IMDB_Dataset.csv"
+  processed_train_path: "data/processed/train.pkl"
+  processed_test_path: "data/processed/test.pkl"
+  test_size: 0.2
+
+model:
+  model_name: "distilbert-base-uncased"
+  num_labels: 2
+  max_length: 128
+  freeze_base_model: false
+
+training:
+  batch_size: 16
+  epochs: 2
+  learning_rate: 2e-5
+  weight_decay: 0.01
+  logging_steps: 100
+  eval_strategy: "epoch"
+
+mlflow:
+  experiment_name: "sentiment-analysis"
+  tracking_uri: "http://localhost:5000"
+
+api:
+  host: "0.0.0.0"
+  port: 5000
